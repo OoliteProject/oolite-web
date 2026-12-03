@@ -12045,7 +12045,7 @@
   },
   {
     "identifier":"oolite.oxp.Wildeblood.Untrumbled",
-    "version":"1.3",
+    "version":"1.4",
     "required_oolite_version":"1.80",
     "maximum_oolite_version":null,
     "title":"Untrumbled",
@@ -12053,10 +12053,10 @@
     "category":"Mechanics",
     "author":"Wildeblood",
     "license":"Public domain.",
-    "download_url":"https://wiki.alioth.net/img_auth.php/8/8f/Untrumbled_1.3.oxz",
+    "download_url":"https://wiki.alioth.net/img_auth.php/1/1c/Untrumbled_1.4.oxz",
     "information_url":null,
-    "file_size":1094,
-    "upload_date":1795681522,
+    "file_size":1078,
+    "upload_date":1796263015,
     "tags":[
     ],
     "conflict_oxps":[
@@ -14440,7 +14440,7 @@
   },
   {
     "identifier":"oolite.oxp.ocz.InSystemTrader",
-    "version":"1.5.3",
+    "version":"1.5.4",
     "required_oolite_version":"1.81",
     "maximum_oolite_version":null,
     "title":"In System Trader",
@@ -14448,10 +14448,10 @@
     "category":"Miscellaneous",
     "author":"Dr.Tripsa",
     "license":"CC BY-NC-SA 4.0",
-    "download_url":"https://wiki.alioth.net/img_auth.php/a/a6/In_System_Trader_1.5.3.oxz",
-    "information_url":null,
-    "file_size":12900,
-    "upload_date":1747288394,
+    "download_url":"https://wiki.alioth.net/img_auth.php/b/bf/In_System_Trader_1.5.4.oxz",
+    "information_url":"https://wiki.alioth.net/index.php/In_System_Trader",
+    "file_size":13275,
+    "upload_date":1796262980,
     "tags":[
       "Miscellaneous",
       "Market"
