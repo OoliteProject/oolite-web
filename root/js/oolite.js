@@ -87,6 +87,7 @@ const mainMenu = (()=>{
     };
 
     const _setRandomQuote = () => {
+        if ( ! window.FICTIONS_DATA ) return;
         let j = Math.floor(Math.random() * window.FICTIONS_DATA.length);
         let q = window.FICTIONS_DATA[j];
         quoteEl.innerHTML = '“'+q[0]+'”';
@@ -369,6 +370,7 @@ const galleryManager = (()=>{
     };
 
     const _init = (config) => {
+        if ( ! window.GALLERY_DATA ) return;
         shuffleArray( window.GALLERY_DATA, Math.floor( Date.now() / 86400000 ) );
         _initBasic(config);
         _initOxp(config);
@@ -395,6 +397,10 @@ const oxpManager = (()=>{
                 _drawLastOxpNews();
                 _drawTbl();
                 _linkSortCtrls();
+            } )
+            .catch( err => {
+                console.error( 'oxp.json load failed:', err );
+                $push( oxpTable, '<tbody class="oxp-tr-gr"><tr><td colspan="6">Unable to load the list of expansions at the moment. Please try again later.</td></tr></tbody>' );
             } );
     };
 
@@ -524,20 +530,35 @@ const oxpManager = (()=>{
     });
 })();
 
-document.addEventListener( 'DOMContentLoaded', () => {
+const safeInit = ( init ) => {
+    try {
+        init(OONFIG);
+    } catch ( e ) {
+        console.error( e );
+    }
+};
+
+const initApp = () => {
 
     fetchHTML( '#page-home-about', '/html/about.html', bindLinks );
     fetchHTML( '#news-items', '/html/news.html', processNews );
     fetchHTML( '#page-started .loadable-html', '/html/starting.html' );
     fetchHTML( '#page-download .loadable-html', '/html/download.html', setupDownloadVersions );
 
-    titleManager.init(OONFIG);
-    introBanner.init(OONFIG);
-    versionNavigator.init(OONFIG);
-    galleryManager.init(OONFIG);
-    oxpManager.init(OONFIG);
-    mainMenu.init(OONFIG);
-} );
+    safeInit( titleManager.init );
+    safeInit( introBanner.init );
+    safeInit( versionNavigator.init );
+    safeInit( galleryManager.init );
+    safeInit( oxpManager.init );
+    safeInit( mainMenu.init );
+};
+
+if ( document.readyState === 'loading' ) {
+    document.addEventListener( 'DOMContentLoaded', initApp );
+}
+else {
+    initApp();
+}
 
 function bindLinks( container, html ) {
 
