@@ -11430,7 +11430,7 @@
   },
   {
     "identifier":"oolite.oxp.UK_Eliter.InterstellarTweaks",
-    "version":"8.05",
+    "version":"8.07",
     "required_oolite_version":"1.82",
     "maximum_oolite_version":null,
     "title":"Interstellar Tweaks",
@@ -11440,8 +11440,8 @@
     "license":"Creative Commons Attribution - Non-Commercial - Share Alike 4.0 license",
     "download_url":"https://wiki.alioth.net/img_auth.php/7/7c/Oolite.oxp.UK_Eliter.InterstellarTweaks.oxz",
     "information_url":"https://wiki.alioth.net/index.php/Interstellar_Tweaks",
-    "file_size":304359,
-    "upload_date":1793246245,
+    "file_size":304733,
+    "upload_date":1798568305,
     "tags":[
       "interstellar",
       "ambience",
